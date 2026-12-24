@@ -28,4 +28,4 @@ if __name__ == "__main__":
                 group = {key: sample[key] for key in keys}
                 rates, _, delta = reduce_observations(group)
                 fit(rates, delta, angles=group)
-                fit(rates, delta, 90, angles=group)
+                fit(rates, delta, 0, angles=group)

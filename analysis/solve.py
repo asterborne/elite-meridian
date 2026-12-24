@@ -30,6 +30,11 @@ def wrap(deg):
     return (deg + 180) % 360 - 180
 
 
+def equatorial_angle(direction, p, q):
+    """Angle in degrees from the journal periapsis axis p towards equatorial q."""
+    return degrees(atan2(direction @ q, direction @ p))
+
+
 def turn(frame, angle):
     p, q, n = frame
     return p*cos(angle) + q*sin(angle), q*cos(angle) - p*sin(angle), n
@@ -87,7 +92,7 @@ def ordered_shots(angles):
 
 def reduce_observations(angles):
     scans = read("scans") + read("targets")
-    print("Subsolar coordinates in degrees, east positive")
+    print("Subsolar coordinates in degrees, east positive. Phase measured from periapsis.")
     print(f"{'Body':30s}  measured lat/lon   computed lat/lon at E=0, phi=0   delta lon")
     result = []
     for key, shot in ordered_shots(angles).items():
@@ -100,7 +105,7 @@ def reduce_observations(angles):
         lat, lon = observed(shot, angles[key], body["Radius"], distance)
         rate = 360 / body["RotationPeriod"]
         lat0 = degrees(asin(star @ axis))
-        lon0 = wrap(degrees(atan2(star @ p, -star @ q)) - rate*t)
+        lon0 = wrap(equatorial_angle(star, p, q) - rate*t)
         delta = wrap(lon - lon0)
         print(f"{shot['Body']:30s} {lat:8.3f} {lon:9.3f}   {lat0:8.3f} {lon0:9.3f}"
               f"                {delta:+9.4f}")
@@ -191,12 +196,14 @@ def check_port(epoch, phi):
     sun = -v / np.linalg.norm(v)
     lat = degrees(asin(sun @ pole))
     rate = 360 / body["RotationPeriod"]
-    lon = wrap(degrees(atan2(sun @ p, -sun @ q)) - rate*t)
+    lon = wrap(equatorial_angle(sun, p, q) - rate*t)
     corrected = wrap(lon + rate*epoch - phi)
+    # Reproduce the original EDNA screenshot with the old zero along -q.
+    original = wrap(lon + 90)
     # Reversing all tilt signs reflects the orbital solution across the
     # reference plane. The subsolar latitude changes sign, longitude is unchanged.
     print("\nIan Bell Institute at the cockpit exposure, ignoring terrain")
-    for label, b, l in [("Reversed tilts", -lat, lon), ("Tilt fix", lat, lon),
+    for label, b, l in [("Reversed tilts", -lat, original), ("Tilt fix", lat, original),
                         ("Tilt and phase", lat, corrected)]:
         h = altitude(site["Latitude"], site["Longitude"], b, l)
         print(f"  {label:15s}  solar elevation {h:+.2f}°")
@@ -278,12 +285,12 @@ def check_binary(dataset, epoch, phi):
         measured = observed(shot, sight, body["Radius"], distance)
         spin = 360 * ((t - epoch) % body["RotationPeriod"]) / body["RotationPeriod"] + phi
         lat = degrees(asin(ray @ pole / distance))
-        lon = wrap(degrees(atan2(ray @ p, -ray @ q)) - spin)
+        lon = wrap(equatorial_angle(ray, p, q) - spin)
 
         # Predict the direction at the ship, including its offset from the centre.
         b, angle = radians(shot["Latitude"]), radians(shot["Longitude"] + spin)
-        radial = p*sin(angle) - q*cos(angle)
-        east = p*cos(angle) + q*sin(angle)
+        radial = p*cos(angle) + q*sin(angle)
+        east = -p*sin(angle) + q*cos(angle)
         north = pole*cos(b) - radial*sin(b)
         up = radial*cos(b) + pole*sin(b)
         ray -= (body["Radius"] + shot["Altitude"]) * up
@@ -306,31 +313,31 @@ def check_binary(dataset, epoch, phi):
 
 def main():
     rate, base, delta = reduce_observations(read("observations"))
-    # Preserve the three rounded field estimates used to plan the HIP test.
-    first = np.array([142.457, 57.845, -36.420])
+    # Rounded field corrections used to plan the HIP test, rebased to p.
+    first = np.array([-127.543, 147.845, 53.580])
     assert max(abs(first - delta[:3])) < 0.005
     print("\nBefore HIP 25880 2 e")
     print("  Free-phase windows", len(intervals(rate[:3], first)))
-    for phi in (0, 90):
+    for phi in (-90, 0):
         [(lo, hi)] = intervals(rate[:3], first, phi)
         t = (lo + hi) / 2
         pred = wrap(base[3] + rate[3]*t - phi)
         print(f"  phi {phi}° at {date(t)} gives {pred:+.3f}° on HIP 25880 2 e")
     print("\nBefore Chuntal 2")
-    for phi in (None, 90):
+    for phi in (None, 0):
         [(lo, hi)] = intervals(rate[:4], np.r_[first, delta[3]], phi)
         print(f"  phi {phi}  {date(lo)} to {date(hi)}")
     for time in ("00:00", "00:30"):
         t = seconds("1600-12-18T" + time + ":00Z")
-        print(f"  {time} and phi +90° give {wrap(base[4]+rate[4]*t-90):+.3f}° on Chuntal 2")
+        print(f"  {time} and phi 0° give {wrap(base[4]+rate[4]*t):+.3f}° on Chuntal 2")
     print("\nAll five, using the readings without intermediate rounding")
     fit(rate, delta)
-    epoch, phi = fit(rate, delta, 90)
+    epoch, phi = fit(rate, delta, 0)
     print("  Predicted longitudes", np.round(wrap(base + rate*epoch - phi), 4))
     check_epochs(rate, delta, epoch, phi)
     check_predictions(rate, epoch, phi)
     print("\nWindows from the four HUD measurements alone")
-    for phi in (None, 90):
+    for phi in (None, 0):
         print(f"  phi {phi}   {len(intervals(rate[1:], delta[1:], phi))}")
     print("\nNumber of free-phase windows by assumed longitude error")
     for bound in (0.25, 0.5, 1.0, 2.0):
@@ -340,12 +347,12 @@ def main():
     angles = read("observations") | read("followup")
     rate, base, delta = reduce_observations(angles)
     fit(rate, delta, angles=angles)
-    epoch, phi = fit(rate, delta, 90, angles=angles)
+    epoch, phi = fit(rate, delta, 0, angles=angles)
     print("  Predicted longitudes", np.round(wrap(base + rate*epoch - phi), 4))
     print("\nEight HUD frames alone, omitting the Lyncis moon")
     hud = {k: v for k, v in angles.items() if "azimuth" in v}
     fit(rate[1:], delta[1:], angles=hud)
-    fit(rate[1:], delta[1:], 90, angles=hud)
+    fit(rate[1:], delta[1:], 0, angles=hud)
     print("\nSeven-body diagnostics")
     means, offsets = body_means(rate, delta, angles)
     print("  Mean corrections", np.round(offsets, 5))

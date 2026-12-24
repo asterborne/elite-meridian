@@ -14,9 +14,11 @@ The views are 13 minutes and 54 seconds apart. The moon itself turns only 0.022�
 
 | Geometry at Ian Bell Institute | Solar elevation above a level horizon |
 |---|---:|
-| Original tilt signs and 1970 rotation clock | −26.79° |
-| Corrected tilt signs and 1970 rotation clock | +9.21° |
+| Original tilt signs and original EDNA rotation | −26.79° |
+| Corrected tilt signs and original EDNA rotation | +9.21° |
 | Corrected tilt signs and fitted rotation clock | +28.40° |
+
+The first two rows reproduce the old Orrery’s choice of zero at the Unix epoch. With the tilt fixed, that model put the subsolar point at +137.44° longitude at 02:38:31. We measured −80.1°, a difference of +142.46° after wrapping. The [periapsis-based baseline](#the-orbital-reference-frame) used for the rest of the paper gives +47.44° at the same time. Both calculations lead to the same final position once calibrated.
 
 These are calculated values, ignoring local terrain. The image confirms which side of the terminator the port occupied. The exact elevation follows from the model. The [port portrait](images/original/ian-bell-institute.webp) was taken at 22:25:33 on 20 December and plays no role in the fit.
 
@@ -140,7 +142,11 @@ turn(p, q, n) = (c p + s q, c q − s p, n)
 tilt(p, q, n) = (p, c q − s n, c n + s q)
 ```
 
-Starting in the parent’s equatorial frame, turn by `−AscendingNode`, tilt by `OrbitalInclination`, then turn by `−Periapsis`. Convert these three angles from degrees first. The resulting **p** points towards periapsis and **q** points along the orbit at periapsis. The planet’s equatorial frame follows by one further tilt through `AxialTilt`, which the journal already supplies in radians. A moon inherits that equatorial frame before applying its own orbital rotations. The parent’s daily spin never enters the moon’s orbit.
+Starting in the parent’s equatorial frame, turn by `−AscendingNode`, tilt by `OrbitalInclination`, then turn by `−Periapsis`. Convert these three angles from degrees first. The resulting orbital axis **p** points from the orbit’s focus towards periapsis. The orbital **q** points along the direction of motion there.
+
+The journal reports `Eccentricity = 0` for Lyncis 5 a and both Oisi moons. A circle has no unique closest point. Use the recorded `Periapsis` even in this case. It fixes the direction **p** that corresponds to zero mean anomaly. For example, Oisi 2 a has `Periapsis = 253.677423°`.
+
+Tilt the orbital frame once more through `AxialTilt`, which the journal supplies in radians. This gives the body’s equatorial frame. The tilt leaves **p** unchanged and rotates **q** and **n**. A moon inherits its parent’s equatorial frame before applying its own orbital rotations. The parent’s daily spin never enters the moon’s orbit.
 
 Propagate the mean anomaly `M` from the scan time `t₀` to the exposure `t`. Given eccentricity `e` and semi-major axis `a`, solve Kepler’s equation for the eccentric anomaly `u` by Newton iteration. Use the orbital axes, before the final axial tilt, for the displacement.
 
@@ -154,11 +160,20 @@ The star direction `s` is the unit vector along `star position − body position
 
 ```text
 solar latitude     = deg(asin(s · n))
-star angle         = deg(atan2(s · p, −s · q))
+star angle         = deg(atan2(s · q, s · p))
 baseline longitude = wrap(star angle − 360° × t / RotationPeriod)
 ```
 
-Longitude zero points along `−q` at zero spin. A map that measures angles from **p** can absorb the fitted quarter turn in the choice of reference axis. Adding it again would shift the map by 90°.
+The baseline places longitude zero along **p** at Unix time zero. For any trial epoch `E` and phase `φ`, calculate the meridian and the subsolar longitude directly in degrees.
+
+```text
+meridian angle  = (360° × (t − E) / RotationPeriod + φ) modulo 360°
+solar longitude = wrap(star angle − meridian angle)
+```
+
+At `t = E` with `φ = 0°` the equator’s intersection with the prime meridian lies along **p**. A positive angle turns it towards the equatorial **q**. The body can be anywhere on its orbit at `E`. Use `Scan.timestamp` to advance the orbit and `E` to advance the spin.
+
+**A note on EDNA’s axes.** The original Orrery measured angles from **−q** towards **p**. Its fitted +90° is the same direction as 0° here. To convert the original calculation, subtract 90° from both the star angle and the meridian angle. Their difference, the solar longitude, stays the same. The change of zero also shifts the uncalibrated 1970 baseline by −90° and the corresponding corrections by +90°, each wrapped to one turn. The tilt sign in the [original diagnostic](#the-original-symptom) was a separate error.
 
 ## Finding all the time windows
 
@@ -176,7 +191,7 @@ When two observations share a rotation rate, we first require their wrapped corr
 
 ### Flight sequence and predictions
 
-We kept the working corrections used to select HIP 25880 2 e. They were +142.457°, +57.845° and −36.420° for Lyncis, Oisi 2 a and Oisi 3 a. They agree with the recomputed values to within 0.003°. We used the **midpoint** of each surviving fixed-angle interval to predict the fourth reading. Those two trial epochs were 25 June 0066 at 07:30:25 and 18 December 1600 at 00:35:18. This explains why the successful prediction differs slightly from the final fit.
+We preserved the rounding of the working corrections used to select HIP 25880 2 e. Expressed relative to the periapsis baseline, they were −127.543°, +147.845° and +53.580° for Lyncis, Oisi 2 a and Oisi 3 a. They agree with the recomputed values to within 0.003°. We used the **midpoint** of each surviving fixed-angle interval to predict the fourth reading. The perpendicular trial (`φ = −90°`) gave 25 June 0066 at 07:30:25. The aligned trial (`φ = 0°`) gave 18 December 1600 at 00:35:18. This explains why the successful prediction differs slightly from the final fit.
 
 | Input available at the time | Free angle, ±0.5° per observation |
 |---|---|
@@ -184,9 +199,9 @@ We kept the working corrections used to select HIP 25880 2 e. They were +142.457
 | Add HIP 25880 2 e | One window, 17 December 1600 at 21:58:46 to 18 December at 04:17:29 |
 | Add Chuntal 2 | One window, 18 December 1600 from 00:19:57 to 00:26:49 |
 
-With the angle fixed at +90°, the first four measurements allowed 23:22:12 to 01:48:24 across midnight. The two example times tried on Chuntal 2 lay inside that range. The five-world fit below uses the [field readings](data/observations.json) without the intermediate rounding. It gave 00:23:22 with a free angle of +90.014° and 00:23:18 at +90°.
+With the angle fixed at 0°, the first four measurements allowed 23:22:12 to 01:48:24 across midnight. The two example times tried on Chuntal 2 lay inside that range. The five-world fit below uses the [field readings](data/observations.json) without the intermediate rounding. It gave 00:23:22 with a free angle of +0.014° and 00:23:18 at 0°.
 
-| Body | Measured solar longitude | Fitted at +90° | Signed error |
+| Body | Measured solar longitude | Fitted at 0° | Signed error |
 |---|---:|---:|---:|
 | Lyncis 5 a | −80.100° | −79.945° | +0.155° |
 | Oisi 2 a | +1.487° | +1.404° | −0.083° |
@@ -202,16 +217,16 @@ The error is prediction minus observation, computed before rounding. Digits here
 
 | Lyncis reading | Four HUD readings | Fitted angle | Fitted time on 18 December 1600 | RMS |
 |---|---|---:|---:|---:|
-| Field estimate | Frame centres | +90.005° | 00:23:25 | 0.113° |
-| Field estimate | Ring centres | +89.996° | 00:23:17 | 0.106° |
-| Green threshold 2 / 255 | Frame centres | +90.034° | 00:23:32 | 0.146° |
-| Green threshold 2 / 255 | Ring centres | +90.025° | 00:23:24 | 0.142° |
+| Field estimate | Frame centres | +0.005° | 00:23:25 | 0.113° |
+| Field estimate | Ring centres | −0.004° | 00:23:17 | 0.106° |
+| Green threshold 2 / 255 | Frame centres | +0.034° | 00:23:32 | 0.146° |
+| Green threshold 2 / 255 | Ring centres | +0.025° | 00:23:24 | 0.142° |
 
-Omitting Lyncis leaves **17** free-angle windows from the four HUD frames. Fixing +90° in advance reduces that count to one. With all five bodies and a free angle we find one window at ±0.25°, ±0.5° and ±1°, but **four** at ±2°. Uniqueness therefore depends on the observations, the assumed error budget, the orbital model and the finite calendar range.
+Omitting Lyncis leaves **17** free-angle windows from the four HUD frames. Fixing the angle at 0° in advance reduces that count to one. With all five bodies and a free angle we find one window at ±0.25°, ±0.5° and ±1°, but **four** at ±2°. Uniqueness therefore depends on the observations, the assumed error budget, the orbital model and the finite calendar range.
 
-After adding the four follow-up exposures, the eight HUD readings alone leave **one** free-angle window at ±0.5°. The HUD-only fit gives 00:23:34 with a free angle of +89.9805° and 00:23:38 at +90°. Using all seven worlds, each of the four combinations of sight and terminator reduction above gives 00:23:38 to the nearest second at fixed +90°. With the angle free the corresponding times range from 00:23:39 to 00:23:45.
+After adding the four follow-up exposures, the eight HUD readings alone leave **one** free-angle window at ±0.5°. The HUD-only fit gives 00:23:34 with a free angle of −0.0195° and 00:23:38 at 0°. Using all seven worlds, each of the four combinations of sight and terminator reduction above gives 00:23:38 to the nearest second at fixed 0°. With the angle free the corresponding times range from 00:23:39 to 00:23:45.
 
-A small error in the reported rotation period can also accumulate over many turns. We treat the recorded periods as fixed throughout the calculation. The results describe these exposures. They do not measure long-term drift, the effects of terrain or eclipses, or how the model behaves in systems with several stars.
+A small error in the reported rotation period can also accumulate over many turns. We treat the recorded periods as fixed throughout the calculation. The results describe these exposures. Long-term drift, terrain and eclipses remain untested. We check the directions to the stars separately in [Suchi](#the-suchi-binary-test) and [Col 285 Sector XA-E c12-20](#the-circumbinary-test).
 
 ## Testing the Windows origin
 
@@ -229,7 +244,7 @@ We tested two dates suggested by the first five measurements. The first is the [
 | WJ-R planet 4 · first | −0.46° | −7.20° | −0.12° |
 | WJ-R planet 4 · second | −0.38° | −7.12° | −0.04° |
 
-Signed solar longitude errors are model minus observation, with φ fixed at +90°. Changing φ slides every error around the same circle. The best possible worst error is half the shortest arc containing all the points. With the original five worlds the lower bounds were **53.05°** for the Windows origin and **3.02°** for exactly two weeks earlier. With all nine measurements they increase to **69.05°** and **5.00°** respectively. Both exceed our ±0.5° tolerance.
+Signed solar longitude errors are model minus observation, with φ fixed at 0°. Changing φ slides every error around the same circle. The best possible worst error is half the shortest arc containing all the points. With the original five worlds the lower bounds were **53.05°** for the Windows origin and **3.02°** for exactly two weeks earlier. With all nine measurements they increase to **69.05°** and **5.00°** respectively. Both exceed our ±0.5° tolerance.
 
 These tests constrain the time used in the rotation formula. A program could read a Windows timestamp and apply an arbitrary offset before using it. The observations cannot tell us which clock Frontier reads.
 
@@ -250,10 +265,10 @@ Our next two targets were airless, low-gravity planets orbiting the same star di
 
 | Planet in Lyncis Sector WJ-R b4-1 | Rotation period | Fitted clock | Midnight clock | Separation |
 |---|---:|---:|---:|---:|
-| 4 | 71,074.656621 s | +126.96° | +119.88° | 7.08° |
-| 5 | 51,970.509553 s | +89.34° | +79.66° | 9.68° |
+| 4 | 71,074.656621 s | −143.04° | −150.12° | 7.08° |
+| 5 | 51,970.509553 s | +179.34° | +169.66° | 9.68° |
 
-**These are predictions of the correction to the 1970 baseline.** The correction stays constant for a given rotation period. At exposure time, calculate the baseline solar longitude from that planet’s scan, add the appropriate correction and wrap the angle. Both predictions use +90°. The first clock uses the original fit rounded to 00:23:18. The other starts at midnight on the same day.
+**These are predictions of the correction to the 1970 baseline.** The correction stays constant for a given rotation period. At exposure time, calculate the baseline solar longitude from that planet’s scan, add the appropriate correction and wrap the angle. Both start with the prime meridian along **p**. The first clock uses the original fit rounded to 00:23:18. The other starts at midnight on the same day.
 
 ## Follow-up measurements
 
@@ -268,18 +283,18 @@ We used the dashed ring for each [follow-up reading](data/followup.json). The fi
 
 | Planet · shot | Measured solar latitude | Calculated latitude | Measured correction | Change to 00:23:18 |
 |---|---:|---:|---:|---:|
-| 5 · first | −25.222° | −25.137° | +89.535° | +27.94 s |
-| 5 · second | −25.228° | −25.138° | +89.544° | +29.31 s |
-| 4 · first | −12.448° | −12.373° | +127.084° | +24.14 s |
-| 4 · second | −12.389° | −12.371° | +127.002° | +8.02 s |
+| 5 · first | −25.222° | −25.137° | +179.535° | +27.94 s |
+| 5 · second | −25.228° | −25.138° | +179.544° | +29.31 s |
+| 4 · first | −12.448° | −12.373° | −142.916° | +24.14 s |
+| 4 · second | −12.389° | −12.371° | −142.998° | +8.02 s |
 
-For the last column multiply the wrapped difference between the observed and predicted longitudes by `P / 360°`. The two planet means are +89.5396° for planet 5 and +127.0432° for planet 4. We checked the ±0.5° bound on each individual observation. Their intersection with the first five constraints at fixed +90° reduced the allowed interval from 236 to **143 seconds**. The seven-world fit moved the reference time forward by about 20 seconds. Chuntal 2 now accounts for 19.57% of the timing weight, planet 5 for 52.39% and planet 4 for 28.01%.
+For the last column multiply the wrapped difference between the observed and predicted longitudes by `P / 360°`. The two planet means are +179.5396° for planet 5 and −142.9568° for planet 4. We checked the ±0.5° bound on each individual observation. Their intersection with the first five constraints at fixed 0° reduced the allowed interval from 236 to **143 seconds**. The seven-world fit moved the reference time forward by about 20 seconds. Chuntal 2 now accounts for 19.57% of the timing weight, planet 5 for 52.39% and planet 4 for 28.01%.
 
 For illustration, suppose each world gives an independent, unbiased solar longitude with a standard deviation of 0.1°. At fixed φ, divide that value by the square root of the sum of squared rotation rates in degrees per second. The expected standard deviation in the fitted time falls from **23.61 seconds** with five bodies to **10.45 seconds** with seven. This assumes correct rotation counts. A common bias of +0.1° would shift the result by **17.98 seconds**, calculated as `0.1° × Σ fᵢ / Σ fᵢ²`. We have no direct measurement of that bias. These examples illustrate sensitivity under different assumptions.
 
 ## The Suchi binary test
 
-We set aside the [two Suchi observations](README.md#suchi) for an independent check. The seven-world fit fixes the clock at `E = −11,645,681,782 s` rounded to the nearest second and `φ = +90°`. Neither sighting enters the clock search, its allowed intervals or its RMS error.
+We set aside the [two Suchi observations](README.md#suchi) for an independent check. The seven-world fit fixes the clock at `E = −11,645,681,782 s` rounded to the nearest second and `φ = 0°`. Neither sighting enters the clock search, its allowed intervals or its RMS error.
 
 The [Screenshot records](data/screenshots.json) identify the ship’s location on Suchi A 1. We read the target names from the HUD. The two locations are about 56 m apart on a sphere of radius 1,133,167.625 m. We calculated the geometry separately at each recorded time and location.
 
@@ -304,11 +319,11 @@ The second direction tests the relative positions of the two stars. Both measure
 
 ### Predicting the pilot’s view
 
-For observer latitude `b`, let `θ` be east longitude plus the surface angle at the time of the shot. Use the planet’s equatorial axes from [the orbital calculation](#the-orbital-reference-frame). Form local east, north and up and move the observer from the planet centre to the ship. Here `v` is the appropriate planet-to-star vector above.
+For observer latitude `b`, let `θ` be east longitude plus the meridian angle at the time of the shot. Convert both `b` and `θ` to radians. Use the planet’s equatorial axes from [the orbital calculation](#the-orbital-reference-frame). Form local east, north and up and move the observer from the planet centre to the ship. Here `v` is the appropriate planet-to-star vector above.
 
 ```text
-radial = p sin(θ) − q cos(θ)
-east   = p cos(θ) + q sin(θ)
+radial = p cos(θ) + q sin(θ)
+east   = −p sin(θ) + q cos(θ)
 north  = n cos(b) − radial sin(b)
 up     = radial cos(b) + n sin(b)
 ray    = v − (R + H) up
@@ -336,7 +351,7 @@ For Suchi A 1, `RotationPeriod = 64883.813513 s` and `OrbitalPeriod = 64883.7971
 
 ## The circumbinary test
 
-The [two observations on Col 285 Sector XA-E c12-20 AB 2](README.md#col285) test the same clock as Suchi. We held both parameters fixed at `1600-12-18T00:23:38Z` and `+90°`. All four binary measurements are excluded from the fits and their uncertainty estimates.
+The [two observations on Col 285 Sector XA-E c12-20 AB 2](README.md#col285) test the same clock as Suchi. We held both parameters fixed at `1600-12-18T00:23:38Z` and `φ = 0°`. All four binary measurements are excluded from the fits and their uncertainty estimates.
 
 ### Checking the orbit with a distance
 

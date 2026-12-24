@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="492" viewBox="0 0 1040 492">
 <title>Why a fast planet narrows the time window</title>
-<desc>With the angle fixed at 90 degrees, the four moons stay within half a degree for the whole half-hour. Chuntal crosses the same band in under four minutes.</desc>
+<desc>With the prime meridian aligned with periapsis at the trial epoch, the four moons stay within half a degree for the whole half-hour. Chuntal crosses the same band in under four minutes.</desc>
 <rect width="1040" height="492" rx="14" fill="#091622"/>
 <defs><clipPath id="plot"><rect x="88" y="106" width="900" height="280"/></clipPath></defs>
 <g fill="#eaf3fa" font-family="DejaVu Sans, sans-serif" font-size="16">
 <text x="34.00" y="39" text-anchor="start" font-size="25" font-weight="bold" fill="#dfeaf1">How much does a minute matter?</text>
-<text x="34.00" y="71" text-anchor="start" font-size="16" font-weight="normal" fill="#a7bac9">Solar longitude error in degrees   /   fixed angle +90°</text>
+<text x="34.00" y="71" text-anchor="start" font-size="16" font-weight="normal" fill="#a7bac9">Solar longitude error in degrees   /   initial alignment with periapsis</text>
 <text x="988.00" y="70" text-anchor="end" font-size="18" font-weight="bold" fill="#ffb274">00:21:20 – 00:25:16</text>
 <rect x="88" y="176" width="900" height="140" fill="#19404a"/>
 <rect x="727.75" y="106" width="118.10" height="280" fill="#ffae62" opacity=".18"/>

@@ -7,7 +7,11 @@ Field observations of 24 December 2026 · [Methods and image archive](METHODS.md
 
 ### Abstract
 
-Can a commander tell whether a distant landing site is in daylight using just the journal? A scan gives us the length of a rotation. We still need to know where longitude zero points at a particular time. We measured the direction of the star from four moons and a planet, then predicted its position on two more planets. All four follow-up observations agreed within 0.21° of solar longitude. Across these seven worlds in five single-star systems, one reference time and a quarter turn fit the measurements with a root-mean-square longitude error of **0.10°**.
+Can a commander tell whether a distant landing site is in daylight using just the journal? A scan gives us the length of a rotation. To place the surface, we also need to know which way longitude zero faces at a particular time.
+
+We found a rule that worked on all nine worlds we tested. **Start the rotation clock on 18 December 1600 at 00:23:38 UTC, with each world’s prime meridian aligned with its own orbital periapsis direction.** We could predict daylight on a new world from its journal data alone. The measurements constrain the time to within a few minutes.
+
+We measured the direction of the star from four moons and a planet, then predicted its position on two more planets. All four follow-up observations agreed within 0.21° of solar longitude. Fitting the reference time to these seven worlds in five single-star systems gave a root-mean-square longitude error of **0.10°**.
 
 We kept that clock fixed for two more worlds in binary systems. [Suchi A 1](#suchi) orbits one star. [Col 285 Sector XA-E c12-20 AB 2](#col285) orbits both. Kayahr targeted each star in turn from each planet. **All four HUD markers appeared within 0.15° of their predicted directions in the sky.**
 
@@ -25,7 +29,7 @@ While adding surface ports to the Orrery in [E.D.N.A.](https://github.com/headcr
 
 The journal puts the port at **79.635° N, 74.386° W**. That is close enough to the north pole for a useful test. When the star is overhead at 18° N, even local midnight at the port is bright. Turning the moon around its axis can never put the port in darkness under those conditions.
 
-We found two separate errors. The Orrery had the sign of the tilt reversed. Correcting that put the northern polar region in daylight. Yet the point directly under the star was still **142° away in longitude** from the position we measured. We had fixed which pole faced the star. We still had to find the prime meridian.
+We found two separate errors. The Orrery had the sign of the tilt reversed. Correcting that put the northern polar region in daylight. The original rotation model still missed the longitude of the point directly under the star by [142°](METHODS.md#the-original-symptom). We knew which pole faced the star. We still had to find the prime meridian.
 
 ## 2 · How to find a missing meridian
 
@@ -33,7 +37,11 @@ Imagine a globe with a pin at the place where the star is directly overhead. We 
 
 At Lyncis we recovered that point from the moon’s sunlit outer edge, the terminator and five known surface positions. The ship kept drifting closer throughout the 22-second sequence. Measuring the apparent radius in every frame let us account for the change in scale. The [five-frame reconstruction](METHODS.md#the-lyncis-measurement) gave us our first reading, roughly **18° N, 80° W**.
 
-One reading admits infinitely many answers. Move the starting clock back by one full rotation and the same settlement faces the star again. On a second world with a different period, that extra time will usually amount to a fraction of a turn. We looked for a single clock setting that worked across worlds, allowing for one common offset in the direction we called zero.
+To compare worlds we need a direction we can find on every orbit. Picture an arrow from the parent body towards **periapsis**, the closest point on the orbit. Move that arrow to the centre of the orbiting world without turning it. Where the arrow pierces the equator, mark a dot. Our question is how far east of that dot longitude zero lies when the clock starts.
+
+For a moon, the arrow comes from its orbit around its planet. For a planet circling two stars, the arrow starts at their common centre of mass. Even on a circular orbit, where every point is equally close, the journal gives us a [reference direction](METHODS.md#the-orbital-reference-frame) through its `Periapsis` field.
+
+One reading admits infinitely many answers. Move the starting clock back by one full rotation and the same settlement faces the star again. On a second world with a different period, that extra time will usually amount to a fraction of a turn. We let the data tell us both when to start the clock and how far the meridian lay from the arrow at that instant. We required the same time and angle to work on every world.
 
 For the next four readings we could skip the survey of surface landmarks. A pilot hovering over a known location can measure the direction of the star directly. Each world then costs just **one screenshot**.
 
@@ -79,21 +87,21 @@ Read the compass clockwise from north and the pitch ladder relative to the horiz
 
 On **HIP 25880 2 e**, the star lay 23.2° below the horizon. That puts it about **113.2° from straight up**. Imagine tracing a great circle on the globe, starting at the ship and heading 106.3° clockwise from north. Travel 113.2° along that circle and you reach the subsolar point, **1.51° S, 42.09° W**. The [equations](METHODS.md#from-the-hud-to-the-globe) include the small correction for the observer being above the centre of the moon.
 
-Next we used the journal orbits to calculate the direction to the star at each exposure. For a first comparison, we started every body at zero rotation on 1 January 1970, the origin of the Unix clock. All figures below use the corrected tilt. The final column is the shortest signed turn from the calculated longitude to the observation.
+Next we used the journal orbits to calculate the direction to the star at each exposure. For a common baseline, imagine pointing every prime meridian along its periapsis arrow at midnight UTC on 1 January 1970, the origin of the Unix clock. We used the corrected tilt and let each world spin until its photograph. The last column gives the change in solar longitude needed to match the measurement.
 
-| Body | Measured latitude | Calculated latitude | Measured longitude | Initial longitude | Turn needed |
+| Body | Measured latitude | Calculated latitude | Measured longitude | Baseline longitude | Correction |
 |---|---:|---:|---:|---:|---:|
-| Lyncis 5 a | +18.0° | +18.09° | −80.1° | +137.44° | +142.46° |
-| Oisi 2 a | −45.44° | −45.33° | +1.49° | −56.36° | +57.85° |
-| Oisi 3 a | +35.35° | +35.45° | −153.05° | −116.62° | −36.42° |
-| HIP 25880 2 e | −1.51° | −1.50° | −42.09° | +69.76° | −111.85° |
-| Chuntal 2 | +22.96° | +22.91° | +126.78° | −79.75° | −153.47° |
+| Lyncis 5 a | +18.0° | +18.09° | −80.1° | +47.44° | −127.54° |
+| Oisi 2 a | −45.44° | −45.33° | +1.49° | −146.36° | +147.85° |
+| Oisi 3 a | +35.35° | +35.45° | −153.05° | +153.38° | +53.58° |
+| HIP 25880 2 e | −1.51° | −1.50° | −42.09° | −20.24° | −21.85° |
+| Chuntal 2 | +22.96° | +22.91° | +126.78° | −169.75° | −63.47° |
 
-The latitudes agreed to about a tenth of a degree. Even the two Oisi moons needed corrections in opposite directions. A single angular adjustment could never do the job.
+The latitudes agreed to about a tenth of a degree. For HIP 25880 2 e, the star was overhead about 22° west of the baseline prediction. On Oisi 2 a it was almost 148° east. Shifting every globe through the same angle could never explain both observations.
 
 ### One clock, different speeds
 
-Let **P** be a rotation period in seconds, **E** the time when the rotation clock starts, measured in seconds from 1970, and **φ** the direction of the zero meridian at that instant. Each observation gives one constraint.
+Let **P** be a rotation period in seconds, **E** the time when the rotation clock starts, measured in seconds from 1970, and **φ** the angle of the prime meridian measured eastward from the periapsis direction at that instant. Alignment means **φ = 0°**. Each observation gives one constraint.
 
 ```text
 required change in solar longitude = 360° × E / P − φ    (modulo 360°)
@@ -105,14 +113,14 @@ We searched the years 1 through 2100, counting every full turn that could fit in
 
 ### The prediction that decided the flight
 
-Lyncis and the two Oisi moons left **97 possible time windows** with the zero angle free. Two simple choices of angle led to radically different predictions for HIP 25880 2 e. Before measuring that moon we fixed the two corrections. We then evaluated both at the actual screenshot time.
+Lyncis and the two Oisi moons left **97 possible time windows** with the starting angle free. We tried two directions for the prime meridian, one along the periapsis arrow and one perpendicular to it. Each left just one candidate time window. We used their midpoints to make two predictions for HIP 25880 2 e. We fixed the [two corrections](METHODS.md#flight-sequence-and-predictions) before measuring the moon and evaluated both at the actual screenshot time.
 
 | Candidate | Predicted solar longitude | Measured | Absolute error |
 |---|---:|---:|---:|
-| 0° angle, 25 June 0066 | +148.83° | −42.09° | 169.08° |
-| +90° angle, 18 December 1600 | −42.17° | −42.09° | **0.08°** |
+| Perpendicular, 25 June 0066 | +148.83° | −42.09° | 169.08° |
+| Aligned, 18 December 1600 | −42.17° | −42.09° | **0.08°** |
 
-Adding HIP left one window even with the angle free. It still spanned more than six hours. Chuntal 2 could narrow it down. With a +90° angle, midnight and 00:30 both fitted the four moons. They predicted +120.86° and +128.48° for the planet. We measured **+126.78°**. Both trial times missed our tolerance, and the answer lay between them.
+Adding HIP left one window even with the angle free. It still spanned more than six hours. Chuntal 2 could narrow it down. With the meridian aligned at the start, midnight and 00:30 both fitted the four moons. They predicted +120.86° and +128.48° for the planet. We measured **+126.78°**. Both trial times missed our tolerance, and the answer lay between them.
 
 ![Longitude errors against trial start time. The four moons remain inside the half-degree band. Chuntal 2 crosses it in just under four minutes.](images/window.svg)
 
@@ -120,7 +128,7 @@ Adding HIP left one window even with the angle free. It still spanned more than 
 
 ## 6 · Two predictions put to the test
 
-The first five bodies gave us **18 December 1600 at 00:23:18** with a +90° angle. But Chuntal 2 alone accounted for 99.9% of the fit’s sensitivity to time. Would the same clock work on a planet spinning even faster?
+With the meridian aligned to periapsis, the first five bodies gave us **18 December 1600 at 00:23:18 UTC**. But Chuntal 2 alone accounted for 99.9% of the fit’s sensitivity to time. Would the same clock work on a planet spinning even faster?
 
 We chose two airless planets in **Lyncis Sector WJ-R b4-1**. Planet 5 turns in 14 h 26 min and planet 4 in 19 h 45 min. Before measuring either, we [recorded the predicted corrections](METHODS.md#follow-up-predictions) to their 1970 longitudes. These stay constant, so the pilot could take the screenshots at any time. Kayahr flew to two different longitudes on each planet. On planet 4 the star lay almost due east on the first approach and almost due west on the second.
 
@@ -141,26 +149,28 @@ Each reading passed the ±0.5° test. All four put the star slightly farther eas
 
 ## 7 · The result
 
-**Start the rotation clock on 18 December 1600 at about 00:24 and give the surface a quarter turn in the reference frame defined below.** We averaged the two measured corrections on each new planet so that each world had one vote in the fit. Every individual reading still had to meet the ±0.5° tolerance.
+**At the fitted reference time, longitude zero faces along each world’s own periapsis direction.** When we let the seven worlds choose the angle freely, the best fit was just **+0.024°** from alignment. Fixing the angle at zero moved the fitted time by four seconds and increased the RMS error by less than 0.002°. The measurements are consistent with exact alignment.
 
-| Fit | Reference time on 18 December 1600 | Allowed interval | RMS longitude error per world |
+We averaged the two measured corrections on each new planet so that each world had one vote in the fit. Every individual reading still had to meet the ±0.5° tolerance.
+
+| Fit and starting angle | 18 December 1600 (UTC) | Allowed interval | RMS longitude error per world |
 |---|---:|---:|---:|
-| First five worlds, +90° | 00:23:18 | 00:21:20–00:25:16 | 0.1040° |
-| Seven worlds, angle fitted at +90.024° | 00:23:42 | 00:21:45–00:25:55 | 0.0948° |
-| **Seven worlds, +90°** | **00:23:38** | **00:22:35–00:24:58** | **0.0965°** |
+| First five worlds, fixed 0° | 00:23:18 | 00:21:20–00:25:16 | 0.1040° |
+| Seven worlds, fitted +0.024° | 00:23:42 | 00:21:45–00:25:55 | 0.0948° |
+| **Seven worlds, fixed 0°** | **00:23:38** | **00:22:35–00:24:58** | **0.0965°** |
 
 Times use the Gregorian calendar extended backwards from Unix time. Seconds are printed so others can reproduce the calculation. The observations constrain the answer to **a few minutes** under our assumptions. The intervals depend on the chosen error tolerance. They are not statistical confidence intervals.
 
 ### Putting the meridian on a map
 
-Use the real-world UTC timestamp in Unix seconds for `t` and the journal rotation period in seconds for `P`. In [our axis convention](METHODS.md#the-orbital-reference-frame), an angle of zero points along the negative **q** axis of the equator. A positive quarter turn points along **p**.
+Use the real-world UTC timestamp in Unix seconds for `t` and the journal’s `RotationPeriod` in seconds for `P`. Measure the angle along the equator from the [periapsis axis **p** towards **q**](METHODS.md#the-orbital-reference-frame).
 
 ```text
 E = −11,645,681,782 seconds
-surface angle = (360° × (t − E) / P + 90°) modulo 360°
+surface angle = (360° × (t − E) / P) modulo 360°
 ```
 
-Add the surface angle to the east longitude of each settlement before projecting it. If you already compute the star’s longitude from the 1970 baseline, you can instead add `360° × E / P − 90°` to that longitude. Apply the correction once.
+Add the settlement’s east longitude to this angle before projecting it. For example, after one sixth of a turn, a settlement at 60° W on the equator faces along **p**. If your map already computes solar longitude from the 1970 baseline above, you can instead add `360° × E / P` to that longitude and wrap it to one turn. Apply only one of these two calculations.
 
 Back at **Ian Bell Institute**, the model now places the star about **28° above the horizon** at the time of the cockpit image. The original, reversed tilt put it about **27° below**. The port’s coordinates stayed the same throughout.
 
@@ -168,7 +178,7 @@ Back at **Ian Bell Institute**, the model now places the star about **28° above
 
 The calibration uses seven bodies with positive rotation periods, four of them tidally locked. We could remove the original moon reconstruction and still find a single time window from the eight single-star HUD frames alone, even with the angle free. With the angle fixed, the HUD-only fit also gives 00:23:38 to the nearest second. [Sensitivity checks](METHODS.md#sensitivity-checks) show why this agreement cannot establish accuracy to one second.
 
-The date is an **effective calibration** for these axes. Frontier’s internal choice of clock remains unknown.
+This is an **empirical calibration**. Frontier’s internal choice of clock remains unknown.
 
 ### Could the clock come from Windows?
 
@@ -182,7 +192,7 @@ Starting the clock exactly two weeks before the Windows origin, at midnight on 1
 
 Could the same clock put **two** targets in the right place? The red dwarf Suchi A and the brown dwarf Suchi B orbit a common centre of mass. Our eighth world, Suchi A 1, orbits A alone. When we look towards A, the shared motion of the planet and its star cancels out. To find B we also need to know where both stars are in their orbits.
 
-We kept the seven-world result fixed at **00:23:38 and +90°**. Our [three scans of Suchi](data/suchi.json) dated from 30 January 2022, almost five years before the flight. Kayahr hovered 252 metres above the night side and targeted A, then B just 17 seconds later. Both dashed rings were visible through the ground.
+We kept the seven-world clock and the alignment with periapsis fixed. Our [three scans of Suchi](data/suchi.json) dated from 30 January 2022, almost five years before the flight. Kayahr hovered 252 metres above the night side and targeted A, then B just 17 seconds later. Both dashed rings were visible through the ground.
 
 | Suchi A · 06:16:07 UTC | Suchi B · 06:16:24 UTC |
 |:---:|:---:|
