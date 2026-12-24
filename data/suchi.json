@@ -1,0 +1,107 @@
+{
+  "scans": [
+    {
+      "timestamp": "2022-01-30T21:49:03Z",
+      "event": "Scan",
+      "ScanType": "AutoScan",
+      "BodyName": "Suchi A",
+      "BodyID": 1,
+      "Parents": [
+        {
+          "Null": 0
+        }
+      ],
+      "StarSystem": "Suchi",
+      "SystemAddress": 5068464203129,
+      "DistanceFromArrivalLS": 0.0,
+      "StarType": "M",
+      "Subclass": 3,
+      "StellarMass": 0.390625,
+      "Radius": 361652320.0,
+      "Luminosity": "Va",
+      "SemiMajorAxis": 26222912669.181824,
+      "Eccentricity": 0.156056,
+      "OrbitalInclination": -49.93585,
+      "Periapsis": 253.327184,
+      "OrbitalPeriod": 18281151.652336,
+      "AscendingNode": -87.226392,
+      "MeanAnomaly": 127.461699,
+      "RotationPeriod": 209306.470038,
+      "AxialTilt": 0.0
+    },
+    {
+      "timestamp": "2022-01-30T21:49:06Z",
+      "event": "Scan",
+      "ScanType": "Detailed",
+      "BodyName": "Suchi B",
+      "BodyID": 2,
+      "Parents": [
+        {
+          "Null": 0
+        }
+      ],
+      "StarSystem": "Suchi",
+      "SystemAddress": 5068464203129,
+      "DistanceFromArrivalLS": 317.245112,
+      "StarType": "L",
+      "Subclass": 1,
+      "StellarMass": 0.171875,
+      "Radius": 211485648.0,
+      "Luminosity": "V",
+      "SemiMajorAxis": 59597523808.47931,
+      "Eccentricity": 0.156056,
+      "OrbitalInclination": -49.93585,
+      "Periapsis": 73.32719,
+      "OrbitalPeriod": 18281151.652336,
+      "AscendingNode": -87.226392,
+      "MeanAnomaly": 127.461744,
+      "RotationPeriod": 91803.976841,
+      "AxialTilt": 0.0
+    },
+    {
+      "timestamp": "2022-01-30T21:49:03Z",
+      "event": "Scan",
+      "ScanType": "AutoScan",
+      "BodyName": "Suchi A 1",
+      "BodyID": 7,
+      "Parents": [
+        {
+          "Star": 1
+        },
+        {
+          "Null": 0
+        }
+      ],
+      "StarSystem": "Suchi",
+      "SystemAddress": 5068464203129,
+      "DistanceFromArrivalLS": 5.898567,
+      "TidalLock": true,
+      "PlanetClass": "High metal content body",
+      "AtmosphereType": "None",
+      "Radius": 1133167.625,
+      "SurfaceGravity": 1.589304,
+      "Landable": true,
+      "SemiMajorAxis": 1768309891.223907,
+      "Eccentricity": 5e-05,
+      "OrbitalInclination": -0.102059,
+      "Periapsis": 288.528637,
+      "OrbitalPeriod": 64883.797169,
+      "AscendingNode": 130.460192,
+      "MeanAnomaly": 246.089326,
+      "RotationPeriod": 64883.813513,
+      "AxialTilt": -0.515486
+    }
+  ],
+  "observations": {
+    "suchi-a": {
+      "target": "Suchi A",
+      "azimuth": 12.73953,
+      "elevation": -44.13003
+    },
+    "suchi-b": {
+      "target": "Suchi B",
+      "azimuth": 83.70631,
+      "elevation": -34.61002
+    }
+  }
+}

@@ -146,5 +146,53 @@
     "Longitude": -99.757301,
     "Heading": 273,
     "Altitude": 374.801697
+  },
+  "suchi-a": {
+    "timestamp": "2026-12-24T06:16:07Z",
+    "event": "Screenshot",
+    "Width": 10240,
+    "Height": 5760,
+    "System": "Suchi",
+    "Body": "Suchi A 1",
+    "Latitude": 32.425518,
+    "Longitude": 152.850174,
+    "Heading": 13,
+    "Altitude": 252.234436
+  },
+  "suchi-b": {
+    "timestamp": "2026-12-24T06:16:24Z",
+    "event": "Screenshot",
+    "Width": 10240,
+    "Height": 5760,
+    "System": "Suchi",
+    "Body": "Suchi A 1",
+    "Latitude": 32.423576,
+    "Longitude": 152.852646,
+    "Heading": 84,
+    "Altitude": 252.233978
+  },
+  "col285-a": {
+    "timestamp": "2026-12-24T06:29:29Z",
+    "event": "Screenshot",
+    "Width": 10240,
+    "Height": 5760,
+    "System": "Col 285 Sector XA-E c12-20",
+    "Body": "Col 285 Sector XA-E c12-20 AB 2",
+    "Latitude": -45.155346,
+    "Longitude": -113.852982,
+    "Heading": 233,
+    "Altitude": 206.666748
+  },
+  "col285-b": {
+    "timestamp": "2026-12-24T06:29:49Z",
+    "event": "Screenshot",
+    "Width": 10240,
+    "Height": 5760,
+    "System": "Col 285 Sector XA-E c12-20",
+    "Body": "Col 285 Sector XA-E c12-20 AB 2",
+    "Latitude": -45.155464,
+    "Longitude": -113.852783,
+    "Heading": 212,
+    "Altitude": 206.666748
   }
 }

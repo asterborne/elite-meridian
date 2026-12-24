@@ -1,0 +1,104 @@
+{
+  "scans": [
+    {
+      "timestamp": "2026-12-24T06:25:22Z",
+      "event": "Scan",
+      "ScanType": "AutoScan",
+      "BodyName": "Col 285 Sector XA-E c12-20 A",
+      "BodyID": 1,
+      "Parents": [
+        {
+          "Null": 0
+        }
+      ],
+      "StarSystem": "Col 285 Sector XA-E c12-20",
+      "SystemAddress": 5581276386034,
+      "DistanceFromArrivalLS": 0.0,
+      "StarType": "K",
+      "Subclass": 8,
+      "StellarMass": 0.492188,
+      "Radius": 488726240.0,
+      "Luminosity": "Va",
+      "SemiMajorAxis": 110096675157.547,
+      "Eccentricity": 0.065412,
+      "OrbitalInclination": -30.57707,
+      "Periapsis": 106.369056,
+      "OrbitalPeriod": 64004260.30159,
+      "AscendingNode": -149.040475,
+      "MeanAnomaly": 135.28444,
+      "RotationPeriod": 213621.992584,
+      "AxialTilt": 0.0
+    },
+    {
+      "timestamp": "2026-12-24T06:25:38Z",
+      "event": "Scan",
+      "ScanType": "Detailed",
+      "BodyName": "Col 285 Sector XA-E c12-20 B",
+      "BodyID": 2,
+      "Parents": [
+        {
+          "Null": 0
+        }
+      ],
+      "StarSystem": "Col 285 Sector XA-E c12-20",
+      "SystemAddress": 5581276386034,
+      "DistanceFromArrivalLS": 818.207032,
+      "StarType": "M",
+      "Subclass": 0,
+      "StellarMass": 0.4375,
+      "Radius": 382771168.0,
+      "Luminosity": "Va",
+      "SemiMajorAxis": 123858469724.65515,
+      "Eccentricity": 0.065412,
+      "OrbitalInclination": -30.57707,
+      "Periapsis": 286.369051,
+      "OrbitalPeriod": 64004260.30159,
+      "AscendingNode": -149.040475,
+      "MeanAnomaly": 135.284533,
+      "RotationPeriod": 145938.681715,
+      "AxialTilt": 0.0
+    },
+    {
+      "timestamp": "2026-12-24T06:25:44Z",
+      "event": "Scan",
+      "ScanType": "Detailed",
+      "BodyName": "Col 285 Sector XA-E c12-20 AB 2",
+      "BodyID": 16,
+      "Parents": [
+        {
+          "Null": 0
+        }
+      ],
+      "StarSystem": "Col 285 Sector XA-E c12-20",
+      "SystemAddress": 5581276386034,
+      "DistanceFromArrivalLS": 2457.078704,
+      "TidalLock": false,
+      "PlanetClass": "Icy body",
+      "AtmosphereType": "NeonRich",
+      "Radius": 6609202.5,
+      "SurfaceGravity": 5.321039,
+      "Landable": true,
+      "SemiMajorAxis": 721263128519.0582,
+      "Eccentricity": 0.000949,
+      "OrbitalInclination": 0.097018,
+      "Periapsis": 309.717998,
+      "OrbitalPeriod": 346455842.256546,
+      "AscendingNode": -30.731753,
+      "MeanAnomaly": 152.011331,
+      "RotationPeriod": 90829.181494,
+      "AxialTilt": 0.445146
+    }
+  ],
+  "observations": {
+    "col285-a": {
+      "target": "Col 285 Sector XA-E c12-20 A",
+      "azimuth": 232.83973,
+      "elevation": -21.43731
+    },
+    "col285-b": {
+      "target": "Col 285 Sector XA-E c12-20 B",
+      "azimuth": 211.97432,
+      "elevation": -23.58509
+    }
+  }
+}

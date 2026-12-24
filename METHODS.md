@@ -61,9 +61,9 @@ The field estimate was **+18.0°, −80.1°**, assigned to the middle exposure. 
 
 Local relief, scattered light and the approximation of a sharp terminator affect this measurement. Longitude is less sensitive to the threshold here. Only longitude enters the clock fit. We retain the original reading to reproduce the prediction sequence and repeat the calculation with the second row as a check.
 
-## Reading the eight HUD frames
+## Reading the twelve HUD frames
 
-The [flight log](README.md#flight-log) shows the original views. In [hud.py](analysis/hud.py) we isolate orange pixels, find the centres of tick marks on both pitch ladders, average matched left and right marks and fit degrees against vertical pixel position. A second fit maps horizontal pixels to compass headings. The compass ticks span two degrees and the pitch ticks one. The Oisi 3 a heading scale passes through north, so the sequence continues from 358° to 360° and 362°.
+We used eight HUD frames for the [single-star investigation](README.md#flight-log) and two each for [Suchi A 1](README.md#suchi) and [Col 285 Sector XA-E c12-20 AB 2](README.md#col285). In [hud.py](analysis/hud.py) we isolate orange pixels, find the centres of tick marks on both pitch ladders, average matched left and right marks and fit degrees against vertical pixel position. A second fit maps horizontal pixels to compass headings. The compass ticks span two degrees and the pitch ticks one. The Oisi 3 a heading scale passes through north, so the sequence continues from 358° to 360° and 362°.
 
 | Frame | First pitch tick | First compass tick | Target ring centre in pixels | Reading used in flight |
 |---|---:|---:|---:|---|
@@ -75,8 +75,12 @@ The [flight log](README.md#flight-log) shows the original views. In [hud.py](ana
 | WJ-R planet 5 · second | −14° | 100° | 5113.57, 2875.17 | Target ring |
 | WJ-R planet 4 · first | −16° | 74° | 5116.38, 2880.76 | Target ring |
 | WJ-R planet 4 · second | −15° | 268° | 5119.28, 2884.46 | Target ring |
+| Suchi A 1 · target A | −36° | 6° | 5114.53, 2877.35 | Target ring |
+| Suchi A 1 · target B | −26° | 76° | 5111.97, 2880.41 | Target ring |
+| Col 285 AB 2 · target A | −13° | 228° | 5117.75, 2883.75 | Target ring |
+| Col 285 AB 2 · target B | −15° | 208° | 5113.48, 2876.99 | Target ring |
 
-The first two readings used the centred sight at (5119.5, 2879.5) as a proxy for the target direction. For the remaining six we fitted the dashed target ring directly. On the second view of planet 5, a patch of orange at y = 2166 px falls between the first two ticks at 2105 and 2195 px. We excluded this extra detection before pairing the scales. We repeat the fit using each sighting method consistently across all eight images. This procedure assumes a nearly level ship with the target close to the sight. It is specific to these frames.
+The first two readings used the centred sight at (5119.5, 2879.5) as a proxy for the target direction. For the remaining ten we fitted the dashed target ring directly. On the second view of planet 5, a patch of orange at y = 2166 px falls between the first two ticks at 2105 and 2195 px. We excluded this extra detection before pairing the scales. We repeat the clock fit using each sighting method consistently across the eight single-star images. This procedure assumes a nearly level ship with the target close to the sight. It is specific to these frames.
 
 ### Which clock dates a screenshot?
 
@@ -92,14 +96,18 @@ We take the UTC `timestamp` from the journal’s [Screenshot event](data/screens
 | WJ-R planet 5 · second | 04:58:20 | 04:58:20 | 04:58:22 |
 | WJ-R planet 4 · first | 05:03:48 | 05:03:48 | 05:03:49 |
 | WJ-R planet 4 · second | 05:10:36 | 05:10:36 | 05:10:37 |
+| Suchi A 1 · target A | 06:16:07 | 06:16:07 | 06:16:08 |
+| Suchi A 1 · target B | 06:16:24 | 06:16:24 | 06:16:26 |
+| Col 285 AB 2 · target A | 06:29:29 | 06:29:29 | 06:29:30 |
+| Col 285 AB 2 · target B | 06:29:49 | 06:29:49 | 06:29:50 |
 
-All eight cockpit readings match the journal to the displayed second. The five earlier orbital frames used a numbered BMP name without a time. Four cockpit clocks agree with the journal, including the central exposure at 02:38:31. The last clock reads 02:38:41 against 02:38:42 in the journal. That frame helps recover the geometry. The rotation calculation uses the middle exposure.
+All twelve cockpit readings match the journal to the displayed second. The five earlier orbital frames used a numbered BMP name without a time. Four cockpit clocks agree with the journal, including the central exposure at 02:38:31. The last clock reads 02:38:41 against 02:38:42 in the journal. That frame helps recover the geometry. The rotation calculation uses the middle exposure.
 
 ## From the HUD to the globe
 
 Let `b, L` be the observer’s latitude and east longitude. Measure azimuth `A` clockwise from true north and elevation `h` above the local horizontal. All trigonometric functions below take radians. Convert angles back to degrees for the tables.
 
-At height `H` above a body of radius `R`, the ship sees the star from a slightly different angle than an observer at the centre. For a centre-to-star distance `D`, the triangle formed by the ship, centre and star gives a small correction. In these eight images it is below 0.001°.
+At height `H` above a body of radius `R`, the ship sees the star from a slightly different angle than an observer at the centre. For a centre-to-star distance `D`, the triangle formed by the ship, centre and star gives a small correction. It is below 0.001° in the eight single-star images and in both images from Col 285 Sector XA-E c12-20. In Suchi it reaches 0.026° for the nearby red dwarf.
 
 ```text
 h′    = h + asin((R + H) / D × cos(h))
@@ -121,7 +129,7 @@ asin(sin(b) × sin(B) + cos(b) × cos(B) × cos(L − Λ))
 
 ## The orbital reference frame
 
-The nine [original Scan excerpts](data/scans.json) and two [follow-up scans](data/targets.json) cover each target and every intervening parent planet. Each system in the sample has its star at the origin with body ID zero. We follow the first entry in `Parents` recursively. Every orbit uses its own `Scan.timestamp` as the epoch of `MeanAnomaly`. The clock we are measuring controls the spin of the surface only.
+The nine [original Scan excerpts](data/scans.json) and two [follow-up scans](data/targets.json) cover the seven calibration worlds and every intervening parent planet. In these systems the star occupies the origin with body ID zero. In [Suchi](data/suchi.json) and [Col 285 Sector XA-E c12-20](data/col285.json) the origin is the centre of mass of the binary. The [circumbinary test](#the-circumbinary-test) describes how we orient the wider orbit around that centre. We follow the first entry in `Parents` recursively. Every orbit uses its own `Scan.timestamp` as the epoch of `MeanAnomaly`. The clock we are measuring controls the spin of the surface only.
 
 Let the reference frame have unit vectors `p = (1,0,0)`, `q = (0,0,1)` and `n = (0,1,0)`. In this convention `p × q = −n`. Reversing the sign of the tilt at every level reflects the orbital solution in the initial plane and reverses the predicted subsolar latitude. That gives the diagnostic test at the start of this supplement.
 
@@ -142,7 +150,7 @@ u − e sin(u) = M
 position = parent position + a × ((cos(u) − e) p + sqrt(1 − e²) sin(u) q)
 ```
 
-The star direction `s` is the negative of that position divided by its length. Now use the **equatorial** axes of the observed body. Here `deg` converts a radian angle to degrees and the dot indicates a scalar product.
+The star direction `s` is the unit vector along `star position − body position`. For a star at the origin this reduces to the negative of the body position divided by its length. Now use the **equatorial** axes of the observed body. Here `deg` converts a radian angle to degrees and the dot indicates a scalar product.
 
 ```text
 solar latitude     = deg(asin(s · n))
@@ -269,17 +277,116 @@ For the last column multiply the wrapped difference between the observed and pre
 
 For illustration, suppose each world gives an independent, unbiased solar longitude with a standard deviation of 0.1°. At fixed φ, divide that value by the square root of the sum of squared rotation rates in degrees per second. The expected standard deviation in the fitted time falls from **23.61 seconds** with five bodies to **10.45 seconds** with seven. This assumes correct rotation counts. A common bias of +0.1° would shift the result by **17.98 seconds**, calculated as `0.1° × Σ fᵢ / Σ fᵢ²`. We have no direct measurement of that bias. These examples illustrate sensitivity under different assumptions.
 
+## The Suchi binary test
+
+We set aside the [two Suchi observations](README.md#suchi) for an independent check. The seven-world fit fixes the clock at `E = −11,645,681,782 s` rounded to the nearest second and `φ = +90°`. Neither sighting enters the clock search, its allowed intervals or its RMS error.
+
+The [Screenshot records](data/screenshots.json) identify the ship’s location on Suchi A 1. We read the target names from the HUD. The two locations are about 56 m apart on a sphere of radius 1,133,167.625 m. We calculated the geometry separately at each recorded time and location.
+
+| Target | UTC | Latitude | Longitude | Altitude | Measured azimuth | Measured elevation |
+|---|---:|---:|---:|---:|---:|---:|
+| Suchi A | 06:16:07 | +32.425518° | +152.850174° | 252.23 m | 12.73953° | −44.13003° |
+| Suchi B | 06:16:24 | +32.423576° | +152.852646° | 252.23 m | 83.70631° | −34.61002° |
+
+The extra decimals let readers reproduce the calculation. The targeting rings sit about five and eight pixels left of the sight. Using the frame centre instead shifts the measured solar longitudes by less than 0.05° each.
+
+### Following the two stars
+
+In the [Suchi scans](data/suchi.json) the first parent of each star is `{"Null": 0}`, the shared barycentre. Suchi A 1 has `{"Star": 1}` as its immediate parent. We propagated the two stars separately from their scans of 30 January 2022, then computed the planet’s displacement `r` relative to A in A’s equatorial frame. Writing `A` and `B` for the stellar positions gives
+
+```text
+planet position     = A + r
+planet to Suchi A   = −r
+planet to Suchi B   = B − A − r
+```
+
+The second direction tests the relative positions of the two stars. Both measurements share a single planetary rotation. They give us two checks on the sky, but only one new rotation period.
+
+### Predicting the pilot’s view
+
+For observer latitude `b`, let `θ` be east longitude plus the surface angle at the time of the shot. Use the planet’s equatorial axes from [the orbital calculation](#the-orbital-reference-frame). Form local east, north and up and move the observer from the planet centre to the ship. Here `v` is the appropriate planet-to-star vector above.
+
+```text
+radial = p sin(θ) − q cos(θ)
+east   = p cos(θ) + q sin(θ)
+north  = n cos(b) − radial sin(b)
+up     = radial cos(b) + n sin(b)
+ray    = v − (R + H) up
+
+azimuth   = atan2(ray · east, ray · north)  modulo 2π
+elevation = asin((ray · up) / |ray|)
+```
+
+The predicted ranges of 5.9008 and 280.8219 light-seconds agree with the HUD labels of 5.90 and 281. We measured the angular miss as the great-circle distance between the measured and predicted directions on the sky. For their respective elevations `h₁, h₂` and azimuth difference `ΔA`, this is
+
+```text
+2 asin(sqrt(sin²((h₁ − h₂)/2) + cos(h₁) cos(h₂) sin²(ΔA/2)))
+```
+
+For the original longitude test we converted the HUD readings [back to the globe](#from-the-hud-to-the-globe) using each star’s own distance. The last column is measured minus predicted, wrapped to the shortest signed angle.
+
+| Target | Measured latitude | Predicted latitude | Measured longitude | Predicted longitude | Longitude error |
+|---|---:|---:|---:|---:|---:|
+| Suchi A | +12.593° | +12.698° | −36.488° | −36.480° | −0.007° |
+| Suchi B | −13.201° | −13.104° | −84.318° | −84.425° | +0.107° |
+
+Errors use the unrounded coordinates. These checks cover direction only. We did not measure relative brightness, terrain shadows or eclipses.
+
+For Suchi A 1, `RotationPeriod = 64883.813513 s` and `OrbitalPeriod = 64883.797169 s`. Using the latter for the surface would add `360° × (t − E) × (1/OrbitalPeriod − 1/RotationPeriod)` to its angle. At the first exposure that is +18.789°. The long baseline here runs from the rotation epoch in 1600. Orbital propagation starts at the 2022 scan.
+
+## The circumbinary test
+
+The [two observations on Col 285 Sector XA-E c12-20 AB 2](README.md#col285) test the same clock as Suchi. We held both parameters fixed at `1600-12-18T00:23:38Z` and `+90°`. All four binary measurements are excluded from the fits and their uncertainty estimates.
+
+### Checking the orbit with a distance
+
+In the [three scans](data/col285.json), both stars and the planet list `{"Null": 0}` as their immediate parent. The two stars have the same orbital period of 64,004,260 seconds. The planet takes 346,455,842 seconds to go around the pair. We used the convention in EDNA’s Orrery for this wider orbit.
+
+1. Propagate A and B in the system frame, each from its own scan.
+2. Take the orbital axes of A, the first member of the pair by body ID. Keep the origin at the centre of mass. Apply the planet’s three [orbital rotations](#the-orbital-reference-frame) in these axes, then its axial tilt for the equatorial frame.
+3. For planetary position `P`, the two planet-to-star vectors are `A − P` and `B − P`. Each includes the motion of the targeted star.
+
+At the planet scan time of 06:25:44 UTC we compared `|A − P|` with the journal’s `DistanceFromArrivalLS`. A is the arrival star. Its own scan records zero distance. We divided distances in metres by 299,792,458 to obtain light-seconds.
+
+| Source or starting axes for AB 2 | Distance to A (ls) | Difference from scan (ls) |
+|---|---:|---:|
+| Journal | 2,457.078704 | — |
+| A’s orbital axes | 2,457.077608 | −0.001096 |
+| System axes | 2,213.708395 | −243.370309 |
+
+The control changes only the starting axes for the planet’s orbit. The distance distinguishes these two choices without using the HUD, the planet’s pole or the rotation epoch. A single distance cannot uniquely determine a three-dimensional orientation.
+
+### Checking both directions
+
+We used the [ship positions](data/screenshots.json) at the two exposure times, the measured target rings and the [same local projection as in Suchi](#predicting-the-pilots-view). The planet’s `RotationPeriod` is 90,829.181494 seconds and its `AxialTilt` is 0.445146 radians.
+
+| Target | UTC | Latitude | Longitude | Altitude | Measured azimuth | Measured elevation |
+|---|---|---:|---:|---:|---:|---:|
+| A | 06:29:29 | −45.155346° | −113.852982° | 206.67 m | 232.83973° | −21.43731° |
+| B | 06:29:49 | −45.155464° | −113.852783° | 206.67 m | 211.97432° | −23.58509° |
+
+The predicted ranges from the ship are 2,457.0797 and 2,425.5396 light-seconds. They round to the HUD labels of 2,457 and 2,426. Converting the measured directions back to the points directly under the two stars gives the following comparison.
+
+| Target | Measured latitude | Predicted latitude | Measured longitude | Predicted longitude | Longitude error |
+|---|---:|---:|---:|---:|---:|
+| A | −7.896° | −8.018° | +114.644° | +114.619° | +0.025° |
+| B | −15.340° | −15.463° | +96.362° | +96.358° | +0.004° |
+
+The measured latitudes are both about 0.12° north of the predictions. This accounts for most of the angular miss on the sky. Both targets were measured from almost the same location with the same HUD. The two small longitude residuals alone cannot establish the accuracy of the clock to a few thousandths of a degree.
+
 ## Data and verification
 
 | File | Contents |
 |---|---|
 | [scans.json](data/scans.json) | Selected journal fields for nine bodies. Distances and radii in metres, periods in seconds and surface gravity in m/s². |
-| [screenshots.json](data/screenshots.json) | Fourteen game captures keyed by image stem, including the earlier portrait. The five orbital frames have no surface coordinates. |
+| [screenshots.json](data/screenshots.json) | Eighteen game captures keyed by image stem, including the earlier portrait. The five orbital frames have no surface coordinates. |
 | [landmarks.json](data/landmarks.json) | Five named journal positions in the order of the targeting sequence. |
 | [observations.json](data/observations.json) | Original angular estimates in degrees. The Lyncis pair describes the star’s overhead point. The other four pairs describe the local sky direction. |
 | [targets.json](data/targets.json) | Two Scan excerpts used for the follow-up predictions and subsequent fit. |
 | [followup.json](data/followup.json) | Four measured sky directions on planets 5 and 4 in Lyncis Sector WJ-R b4-1. The last digit of each image key is the exposure number. |
-| [SHA256SUMS](data/SHA256SUMS) | SHA-256 digests of the fourteen game captures and the E.D.N.A. diagnostic rendering. |
+| [suchi.json](data/suchi.json) | Three Scan excerpts, the two HUD target names and the measured sky directions used to test the unchanged seven-world clock. |
+| [col285.json](data/col285.json) | Three Scan excerpts, the two HUD target names and measured sky directions for the circumbinary test. |
+| [SHA256SUMS](data/SHA256SUMS) | SHA-256 digests of the eighteen game captures and the E.D.N.A. diagnostic rendering. |
 
 The journal excerpts preserve the recorded values of the listed fields. The original game images retain the capture metadata written by EDNA. The calculator requires no account, game installation, network access or catalogue download.
 

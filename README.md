@@ -1,13 +1,15 @@
 # Elite Meridian
 
-**Finding the zero of planetary rotation in *Elite Dangerous* from seven worlds and a cockpit HUD**
+**Finding the prime meridian in *Elite Dangerous* with a cockpit HUD · Nine worlds in seven systems**
 
 [Commander Kayahr](https://inara.cz/elite/cmdr/35228/) · Codex (GPT 6.3 Astra Ultra)  
 Field observations of 24 December 2026 · [Methods and image archive](METHODS.md) · [Reproduce the calculation](#reproduce-the-calculation)
 
 ### Abstract
 
-Can a commander tell whether a distant landing site is in daylight using just the journal? A scan gives us the length of a rotation. We still need to know where longitude zero points at a particular time. We measured the direction of the star from four moons and a planet, then predicted its position on two more planets. **All four follow-up observations agreed within 0.21° of solar longitude.** Across seven worlds in five systems, one reference time and a quarter turn fit the measurements with a root-mean-square error of **0.10°**. The result gives map makers a working calibration and a way to test it on other worlds.
+Can a commander tell whether a distant landing site is in daylight using just the journal? A scan gives us the length of a rotation. We still need to know where longitude zero points at a particular time. We measured the direction of the star from four moons and a planet, then predicted its position on two more planets. All four follow-up observations agreed within 0.21° of solar longitude. Across these seven worlds in five single-star systems, one reference time and a quarter turn fit the measurements with a root-mean-square longitude error of **0.10°**.
+
+We kept that clock fixed for two more worlds in binary systems. [Suchi A 1](#suchi) orbits one star. [Col 285 Sector XA-E c12-20 AB 2](#col285) orbits both. Kayahr targeted each star in turn from each planet. **All four HUD markers appeared within 0.15° of their predicted directions in the sky.**
 
 ## 1 · A port on the wrong side of sunrise
 
@@ -164,7 +166,7 @@ Back at **Ian Bell Institute**, the model now places the star about **28° above
 
 ### How far can we trust this?
 
-The fit describes seven bodies with positive rotation periods, four of them tidally locked. It covers single-star systems. We could now remove the original moon reconstruction and still find a single time window from the eight HUD frames alone, even with the angle free. With the angle fixed, the HUD-only fit also gives 00:23:38 to the nearest second. [Sensitivity checks](METHODS.md#sensitivity-checks) show why this agreement cannot establish accuracy to one second.
+The calibration uses seven bodies with positive rotation periods, four of them tidally locked. We could remove the original moon reconstruction and still find a single time window from the eight single-star HUD frames alone, even with the angle free. With the angle fixed, the HUD-only fit also gives 00:23:38 to the nearest second. [Sensitivity checks](METHODS.md#sensitivity-checks) show why this agreement cannot establish accuracy to one second.
 
 The date is an **effective calibration** for these axes. Frontier’s internal choice of clock remains unknown.
 
@@ -174,9 +176,55 @@ The [Windows FILETIME clock](https://learn.microsoft.com/en-us/windows/win32/api
 
 Starting the clock exactly two weeks before the Windows origin, at midnight on 18 December, works surprisingly well for the four moons. All agree within 0.25°. Chuntal 2 misses by 5.92°. The two new planets provide a clearer test. **The midnight prediction misses by 7.12° to 9.89° across the four new shots.** The [calendar check](METHODS.md#testing-the-windows-origin) rules out both exact dates even if we allow a different common angle. Why the dates are so close remains open.
 
+<a id="suchi"></a>
+
+## 8 · Two suns over Suchi A 1
+
+Could the same clock put **two** targets in the right place? The red dwarf Suchi A and the brown dwarf Suchi B orbit a common centre of mass. Our eighth world, Suchi A 1, orbits A alone. When we look towards A, the shared motion of the planet and its star cancels out. To find B we also need to know where both stars are in their orbits.
+
+We kept the seven-world result fixed at **00:23:38 and +90°**. Our [three scans of Suchi](data/suchi.json) dated from 30 January 2022, almost five years before the flight. Kayahr hovered 252 metres above the night side and targeted A, then B just 17 seconds later. Both dashed rings were visible through the ground.
+
+| Suchi A · 06:16:07 UTC | Suchi B · 06:16:24 UTC |
+|:---:|:---:|
+| [![Suchi A selected at 5.90 light-seconds, about 44° below the horizon](images/web/suchi-a.webp)](images/original/suchi-a.webp) | [![Suchi B selected at 281 light-seconds, about 35° below the horizon](images/web/suchi-b.webp)](images/original/suchi-b.webp) |
+
+| Target | Compass, measured | Predicted | Elevation, measured | Predicted | Angular miss |
+|---|---:|---:|---:|---:|---:|
+| Suchi A | 12.74° | 12.70° | −44.13° | −44.03° | **0.105°** |
+| Suchi B | 83.71° | 83.67° | −34.61° | −34.47° | **0.142°** |
+
+The last column measures how far you would have to move the sight across the sky to centre it on the predicted target. For comparison with the earlier flights, we also calculated where each star was directly overhead. The [longitude errors](METHODS.md#the-suchi-binary-test) were **0.007° for A and 0.107° for B**. Both passed the original half-degree test.
+
+One detail matters for anyone building a map. The journal marks Suchi A 1 as tidally locked. Its spin and orbital periods differ by just **16 milliseconds**. Over the 207,000 turns since our reference time, substituting the orbital period for the spin period would move the predicted meridian by **18.8°**.
+
+In Suchi, we could find the nearer star from the planet’s orbit alone. What happens when the planet goes around the pair?
+
+<a id="col285"></a>
+
+## 9 · A planet orbiting both stars
+
+The **AB** in **Col 285 Sector XA-E c12-20 AB 2** is the clue. This icy world takes about eleven years to circle the common centre of mass of a K star and an M star. It spins once in just over 25 hours. To predict where either sun will appear, we need to place the planet and both stars in the same frame.
+
+We could check the orbit before looking at a single pixel. The [planet scan](data/col285.json) gives the distance to the arrival star, A. Applying the planet’s orbital angles directly to the system axes put it **243 light-seconds too close**. Orienting its orbit relative to A’s orbit around the centre of mass brought the distance within **0.0011 light-seconds** of the journal value. This check is independent of the rotation clock.
+
+Kayahr hovered 207 metres above the night side and targeted the two stars 20 seconds apart. Both were below the horizon, so the dashed rings mark their directions through the ground.
+
+| Star A · 06:29:29 UTC | Star B · 06:29:49 UTC |
+|:---:|:---:|
+| [![Star A targeted through the ground at 2,457 light-seconds](images/web/col285-a.webp)](images/original/col285-a.webp) | [![Star B targeted through the ground at 2,426 light-seconds](images/web/col285-b.webp)](images/original/col285-b.webp) |
+
+| Target | Compass, measured | Predicted | Elevation, measured | Predicted | Angular miss |
+|---|---:|---:|---:|---:|---:|
+| A · K star | 232.84° | 232.74° | −21.44° | −21.35° | **0.125°** |
+| B · M star | 211.97° | 211.92° | −23.59° | −23.47° | **0.123°** |
+
+The [overhead longitudes](METHODS.md#the-circumbinary-test) agreed within **0.025° for A and 0.004° for B**. These two observations and the two in Suchi all passed the original half-degree longitude test with the seven-world clock unchanged.
+
+We now have one example of each arrangement. The four sight lines test two new planetary rotations. We have yet to test more complex systems or a world with a negative rotation period.
+
 ## Reproduce the calculation
 
-The [methods supplement](METHODS.md) includes the image archive, journal field definitions, orbital equations and sensitivity checks. The scripts use only files in this repository. Python 3.10 or later is required. The first calculation needs only NumPy. Repeating the measurements from the pixels also uses SciPy and Pillow.
+The [methods supplement](METHODS.md) includes the image archive, journal field definitions, orbital equations and sensitivity checks. The scripts use only files in this repository. Python 3.10 or later is required. `solve.py` fits the clock and then tests it in both binary systems using only NumPy. `recheck.py` repeats the measurements from the pixels using SciPy and Pillow as well.
 
 ```sh
 python3 -m pip install -r requirements.txt

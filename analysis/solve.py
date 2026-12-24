@@ -40,16 +40,23 @@ def tilt(frame, angle):
     return p, q*cos(angle) - n*sin(angle), n*cos(angle) + q*sin(angle)
 
 
-def orbit(system, body_id, t):
-    """Star-centred position and non-spinning equatorial axes at time t."""
+def orbital_axes(frame, scan):
+    frame = turn(frame, -radians(scan["AscendingNode"]))
+    frame = tilt(frame, radians(scan["OrbitalInclination"]))
+    return turn(frame, -radians(scan["Periapsis"]))
+
+
+def orbit(system, body_id, t, *, reference=None):
+    """Position relative to body 0 and equatorial axes of the selected body."""
     if body_id == 0:
         return np.zeros(3), np.eye(3)[[0, 2, 1]]
     scan = system[body_id]
     parent = next(iter(scan["Parents"][0].values()))
     centre, frame = orbit(system, parent, t)
-    frame = turn(frame, -radians(scan["AscendingNode"]))
-    frame = tilt(frame, radians(scan["OrbitalInclination"]))
-    frame = turn(frame, -radians(scan["Periapsis"]))
+    if reference is not None:
+        # A circumbinary orbit inherits the inner pair's axes at the barycentre.
+        frame = orbital_axes(frame, reference)
+    frame = orbital_axes(frame, scan)
     p, q, _ = frame
     turns = (t - seconds(scan["timestamp"])) / scan["OrbitalPeriod"]
     mean = radians(scan["MeanAnomaly"]) + tau*(turns % 1)
@@ -242,6 +249,61 @@ def check_predictions(rate, epoch, phi):
     assert np.max(np.abs(error)) <= BOUND
 
 
+def check_binary(dataset, epoch, phi):
+    """Test two sight lines on a new world without fitting another clock."""
+    data = read(dataset)
+    system = {s["BodyID"]: s for s in data["scans"]}
+    by_name = {s["BodyName"]: s for s in system.values()}
+    body, = (s for s in system.values() if "PlanetClass" in s)
+    print(f"\n{body['BodyName']}, seven-world clock held at {date(epoch)} UTC, {phi:+g}°")
+    reference = None
+    if body["Parents"][0] == {"Null": 0}:
+        # Star A (ID 1) defines the inner orbit and is the arrival star here.
+        reference = system[1]
+        t = seconds(body["timestamp"])
+        arrival, _ = orbit(system, reference["BodyID"], t)
+        print(f"  Scan distance to A {body['DistanceFromArrivalLS']:.6f} ls")
+        for label, axes in (("A's orbital axes", reference), ("Root axes", None)):
+            position, _ = orbit(system, body["BodyID"], t, reference=axes)
+            print(f"    {label}: {np.linalg.norm(arrival - position)/299792458:.6f} ls")
+    for key, shot in ordered_shots(data["observations"]).items():
+        sight = data["observations"][key]
+        assert shot["Body"] == body["BodyName"]
+        target = by_name[sight["target"]]
+        t = seconds(shot["timestamp"])
+        planet, (p, q, pole) = orbit(system, body["BodyID"], t, reference=reference)
+        star, _ = orbit(system, target["BodyID"], t)
+        ray = star - planet
+        distance = np.linalg.norm(ray)
+        measured = observed(shot, sight, body["Radius"], distance)
+        spin = 360 * ((t - epoch) % body["RotationPeriod"]) / body["RotationPeriod"] + phi
+        lat = degrees(asin(ray @ pole / distance))
+        lon = wrap(degrees(atan2(ray @ p, -ray @ q)) - spin)
+
+        # Predict the direction at the ship, including its offset from the centre.
+        b, angle = radians(shot["Latitude"]), radians(shot["Longitude"] + spin)
+        radial = p*sin(angle) - q*cos(angle)
+        east = p*cos(angle) + q*sin(angle)
+        north = pole*cos(b) - radial*sin(b)
+        up = radial*cos(b) + pole*sin(b)
+        ray -= (body["Radius"] + shot["Altitude"]) * up
+        az = degrees(atan2(ray @ east, ray @ north)) % 360
+        h = degrees(asin(ray @ up / np.linalg.norm(ray)))
+        # Great-circle separation of the two directions on the local sky.
+        da, dh = radians(az - sight["azimuth"]), radians(h - sight["elevation"])
+        hav = sin(dh/2)**2 + cos(radians(h))*cos(radians(sight["elevation"]))*sin(da/2)**2
+        error = degrees(2*asin(sqrt(hav)))
+        print(f"  {sight['target']} at {shot['timestamp']}, range {np.linalg.norm(ray)/299792458:.4f} ls")
+        print(f"    HUD az/el {sight['azimuth']:.5f} {sight['elevation']:+.5f}°"
+              f"   model {az:.5f} {h:+.5f}°   sky error {error:.5f}°")
+        print(f"    Measured lat/lon {measured[0]:+.5f} {measured[1]:+.5f}°"
+              f"   model {lat:+.5f} {lon:+.5f}°   longitude error {wrap(measured[1]-lon):+.5f}°")
+        if body["TidalLock"]:
+            extra_turns = (t - epoch) * (1/body["OrbitalPeriod"] - 1/body["RotationPeriod"])
+            print(f"    Spin angle change using OrbitalPeriod instead: {360*extra_turns:+.3f}°")
+        assert abs(wrap(measured[1] - lon)) <= BOUND
+
+
 def main():
     rate, base, delta = reduce_observations(read("observations"))
     # Preserve the three rounded field estimates used to plan the HIP test.
@@ -291,6 +353,8 @@ def main():
     print(f"  Clock response to shared +0.1° bias {0.1*means.sum()/(means @ means):.2f} s")
     check_port(epoch, phi)
     check_epochs(rate, delta, epoch, phi)
+    for dataset in ("suchi", "col285"):
+        check_binary(dataset, round(epoch), phi)
 
 
 if __name__ == "__main__":
