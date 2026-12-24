@@ -1,0 +1,283 @@
+[
+  {
+    "timestamp": "2026-12-12T23:01:16Z",
+    "event": "Scan",
+    "ScanType": "NavBeaconDetail",
+    "BodyName": "Lyncis Sector KM-W c1-10 5",
+    "BodyID": 5,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Lyncis Sector KM-W c1-10",
+    "SystemAddress": 2832564490938,
+    "DistanceFromArrivalLS": 1488.622115,
+    "TidalLock": false,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "MethaneRich",
+    "Landable": false,
+    "Radius": 9332911.0,
+    "SurfaceGravity": 8.557833,
+    "SemiMajorAxis": 447083520889.2822,
+    "Eccentricity": 0.005881,
+    "OrbitalInclination": 0.030523,
+    "Periapsis": 321.972095,
+    "OrbitalPeriod": 216615867.614746,
+    "AscendingNode": 94.572288,
+    "MeanAnomaly": 288.169463,
+    "RotationPeriod": 116071.451591,
+    "AxialTilt": 0.773539
+  },
+  {
+    "timestamp": "2026-12-12T23:01:16Z",
+    "event": "Scan",
+    "ScanType": "NavBeaconDetail",
+    "BodyName": "Lyncis Sector KM-W c1-10 5 a",
+    "BodyID": 6,
+    "Parents": [
+      {
+        "Planet": 5
+      },
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Lyncis Sector KM-W c1-10",
+    "SystemAddress": 2832564490938,
+    "DistanceFromArrivalLS": 1491.672674,
+    "TidalLock": true,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "ArgonRich",
+    "Landable": true,
+    "Radius": 4604774.5,
+    "SurfaceGravity": 2.846033,
+    "SemiMajorAxis": 1536329209.804535,
+    "Eccentricity": 0.0,
+    "OrbitalInclination": -38.919856,
+    "Periapsis": 275.468551,
+    "OrbitalPeriod": 13329023.718834,
+    "AscendingNode": -93.592515,
+    "MeanAnomaly": 86.458714,
+    "RotationPeriod": 13858069.089101,
+    "AxialTilt": 0.036265
+  },
+  {
+    "timestamp": "2024-03-17T22:32:07Z",
+    "event": "Scan",
+    "ScanType": "NavBeaconDetail",
+    "BodyName": "Oisi 2",
+    "BodyID": 2,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Oisi",
+    "SystemAddress": 670417692033,
+    "DistanceFromArrivalLS": 415.209207,
+    "TidalLock": false,
+    "PlanetClass": "High metal content body",
+    "AtmosphereType": "Nitrogen",
+    "Landable": false,
+    "Radius": 4045783.5,
+    "SurfaceGravity": 6.078687,
+    "SemiMajorAxis": 124471592903.1372,
+    "Eccentricity": 4e-05,
+    "OrbitalInclination": 0.006727,
+    "Periapsis": 266.570672,
+    "OrbitalPeriod": 37573333.978653,
+    "AscendingNode": 99.105686,
+    "MeanAnomaly": 177.960231,
+    "RotationPeriod": 52389.06688,
+    "AxialTilt": -1.465649
+  },
+  {
+    "timestamp": "2024-03-17T22:32:07Z",
+    "event": "Scan",
+    "ScanType": "NavBeaconDetail",
+    "BodyName": "Oisi 2 a",
+    "BodyID": 3,
+    "Parents": [
+      {
+        "Planet": 2
+      },
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Oisi",
+    "SystemAddress": 670417692033,
+    "DistanceFromArrivalLS": 415.11195,
+    "TidalLock": true,
+    "PlanetClass": "Rocky ice body",
+    "AtmosphereType": "None",
+    "Landable": true,
+    "Radius": 1439745.625,
+    "SurfaceGravity": 1.514387,
+    "SemiMajorAxis": 292933976.650238,
+    "Eccentricity": 0.0,
+    "OrbitalInclination": 65.609687,
+    "Periapsis": 253.677423,
+    "OrbitalPeriod": 3109405.15995,
+    "AscendingNode": 80.520694,
+    "MeanAnomaly": 243.681353,
+    "RotationPeriod": 3158074.306395,
+    "AxialTilt": -0.240953
+  },
+  {
+    "timestamp": "2024-03-17T22:32:07Z",
+    "event": "Scan",
+    "ScanType": "NavBeaconDetail",
+    "BodyName": "Oisi 3",
+    "BodyID": 4,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Oisi",
+    "SystemAddress": 670417692033,
+    "DistanceFromArrivalLS": 725.4772,
+    "TidalLock": false,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "Nitrogen",
+    "Landable": false,
+    "Radius": 6195336.5,
+    "SurfaceGravity": 4.991063,
+    "SemiMajorAxis": 217512369155.8838,
+    "Eccentricity": 0.000101,
+    "OrbitalInclination": -0.01271,
+    "Periapsis": 307.366794,
+    "OrbitalPeriod": 86796120.405197,
+    "AscendingNode": 7.706871,
+    "MeanAnomaly": 334.457388,
+    "RotationPeriod": 41816.722065,
+    "AxialTilt": 2.203387
+  },
+  {
+    "timestamp": "2024-03-17T22:32:07Z",
+    "event": "Scan",
+    "ScanType": "NavBeaconDetail",
+    "BodyName": "Oisi 3 a",
+    "BodyID": 5,
+    "Parents": [
+      {
+        "Planet": 4
+      },
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Oisi",
+    "SystemAddress": 670417692033,
+    "DistanceFromArrivalLS": 726.504149,
+    "TidalLock": true,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "None",
+    "Landable": true,
+    "Radius": 2893815.75,
+    "SurfaceGravity": 1.702063,
+    "SemiMajorAxis": 704524457.454681,
+    "Eccentricity": 0.0,
+    "OrbitalInclination": -15.316153,
+    "Periapsis": 147.493847,
+    "OrbitalPeriod": 8189817.547798,
+    "AscendingNode": 101.086581,
+    "MeanAnomaly": 209.775716,
+    "RotationPeriod": 8489028.785773,
+    "AxialTilt": 0.055468
+  },
+  {
+    "timestamp": "2022-12-27T23:15:20Z",
+    "event": "Scan",
+    "ScanType": "Detailed",
+    "BodyName": "HIP 25880 2",
+    "BodyID": 22,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "HIP 25880",
+    "SystemAddress": 1522305861979,
+    "DistanceFromArrivalLS": 2896.885502,
+    "TidalLock": false,
+    "PlanetClass": "Sudarsky class I gas giant",
+    "Landable": false,
+    "Radius": 60021180.0,
+    "SurfaceGravity": 13.532491,
+    "SemiMajorAxis": 867177724838.2568,
+    "Eccentricity": 0.001765,
+    "OrbitalInclination": 0.174486,
+    "Periapsis": 197.835886,
+    "OrbitalPeriod": 421521240.472794,
+    "AscendingNode": 76.888969,
+    "MeanAnomaly": 212.847254,
+    "RotationPeriod": 58464.428002,
+    "AxialTilt": 2.898109
+  },
+  {
+    "timestamp": "2022-12-27T23:15:38Z",
+    "event": "Scan",
+    "ScanType": "Detailed",
+    "BodyName": "HIP 25880 2 e",
+    "BodyID": 28,
+    "Parents": [
+      {
+        "Planet": 22
+      },
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "HIP 25880",
+    "SystemAddress": 1522305861979,
+    "DistanceFromArrivalLS": 2906.093934,
+    "TidalLock": true,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "None",
+    "Landable": true,
+    "Radius": 1484088.0,
+    "SurfaceGravity": 0.872536,
+    "SemiMajorAxis": 3769848108.291626,
+    "Eccentricity": 0.012866,
+    "OrbitalInclination": 0.8787,
+    "Periapsis": 219.002356,
+    "OrbitalPeriod": 6586326.420307,
+    "AscendingNode": -101.268097,
+    "MeanAnomaly": 223.712327,
+    "RotationPeriod": 6586696.713903,
+    "AxialTilt": 0.472359
+  },
+  {
+    "timestamp": "2025-08-24T22:39:49Z",
+    "event": "Scan",
+    "ScanType": "Detailed",
+    "BodyName": "Chuntal 2",
+    "BodyID": 2,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Chuntal",
+    "SystemAddress": 3932143227578,
+    "DistanceFromArrivalLS": 732.635249,
+    "TidalLock": false,
+    "PlanetClass": "Rocky ice body",
+    "AtmosphereType": "None",
+    "Landable": true,
+    "Radius": 499969.625,
+    "SurfaceGravity": 0.42103,
+    "SemiMajorAxis": 219637650251.38855,
+    "Eccentricity": 9.1e-05,
+    "OrbitalInclination": -0.303438,
+    "Periapsis": 265.998292,
+    "OrbitalPeriod": 71229515.67173,
+    "AscendingNode": -111.265773,
+    "MeanAnomaly": 267.4916,
+    "RotationPeriod": 85034.660389,
+    "AxialTilt": -0.465228
+  }
+]

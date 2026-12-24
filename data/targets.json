@@ -1,0 +1,62 @@
+[
+  {
+    "timestamp": "2026-12-19T16:09:30Z",
+    "event": "Scan",
+    "ScanType": "Detailed",
+    "BodyName": "Lyncis Sector WJ-R b4-1 4",
+    "BodyID": 5,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Lyncis Sector WJ-R b4-1",
+    "SystemAddress": 2869172512121,
+    "DistanceFromArrivalLS": 289.398225,
+    "TidalLock": false,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "None",
+    "Radius": 1565234.25,
+    "SurfaceGravity": 1.069107,
+    "Landable": true,
+    "SemiMajorAxis": 86769862771.03424,
+    "Eccentricity": 0.000159,
+    "OrbitalInclination": 0.000529,
+    "Periapsis": 70.383552,
+    "OrbitalPeriod": 26283643.841743,
+    "AscendingNode": 59.331343,
+    "MeanAnomaly": 319.486089,
+    "RotationPeriod": 71074.656621,
+    "AxialTilt": -0.38131
+  },
+  {
+    "timestamp": "2026-12-19T16:07:59Z",
+    "event": "Scan",
+    "ScanType": "AutoScan",
+    "BodyName": "Lyncis Sector WJ-R b4-1 5",
+    "BodyID": 6,
+    "Parents": [
+      {
+        "Star": 0
+      }
+    ],
+    "StarSystem": "Lyncis Sector WJ-R b4-1",
+    "SystemAddress": 2869172512121,
+    "DistanceFromArrivalLS": 390.457207,
+    "TidalLock": false,
+    "PlanetClass": "Icy body",
+    "AtmosphereType": "None",
+    "Radius": 1627662.75,
+    "SurfaceGravity": 1.113591,
+    "Landable": true,
+    "SemiMajorAxis": 117087477445.60242,
+    "Eccentricity": 0.000688,
+    "OrbitalInclination": 0.001817,
+    "Periapsis": 98.684711,
+    "OrbitalPeriod": 41200067.400932,
+    "AscendingNode": 38.053081,
+    "MeanAnomaly": 67.077207,
+    "RotationPeriod": 51970.509553,
+    "AxialTilt": 0.467255
+  }
+]

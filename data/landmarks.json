@@ -1,0 +1,42 @@
+[
+  {
+    "timestamp": "2025-08-24T21:29:28Z",
+    "event": "ApproachSettlement",
+    "Name": "Iyer's Farm",
+    "BodyName": "Lyncis Sector KM-W c1-10 5 a",
+    "Latitude": 82.892815,
+    "Longitude": -165.666946
+  },
+  {
+    "timestamp": "2026-12-21T21:48:58Z",
+    "event": "ApproachSettlement",
+    "Name": "Ian Bell Institute",
+    "BodyName": "Lyncis Sector KM-W c1-10 5 a",
+    "Latitude": 79.63504,
+    "Longitude": -74.385559
+  },
+  {
+    "timestamp": "2025-10-19T15:08:57Z",
+    "event": "ApproachSettlement",
+    "Name": "Croft Metallurgic Site",
+    "BodyName": "Lyncis Sector KM-W c1-10 5 a",
+    "Latitude": 22.125053,
+    "Longitude": -175.739517
+  },
+  {
+    "timestamp": "2025-03-23T03:04:20Z",
+    "event": "ApproachSettlement",
+    "Name": "Kay Industrial Enterprise",
+    "BodyName": "Lyncis Sector KM-W c1-10 5 a",
+    "Latitude": 29.144075,
+    "Longitude": -154.056488
+  },
+  {
+    "timestamp": "2025-07-22T20:13:29Z",
+    "event": "ApproachSettlement",
+    "Name": "Medina's Creations",
+    "BodyName": "Lyncis Sector KM-W c1-10 5 a",
+    "Latitude": -3.100662,
+    "Longitude": -139.441544
+  }
+]

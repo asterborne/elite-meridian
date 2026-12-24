@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="492" viewBox="0 0 1040 492">
+<title>Why a fast planet narrows the time window</title>
+<desc>With the angle fixed at 90 degrees, the four moons stay within half a degree for the whole half-hour. Chuntal crosses the same band in under four minutes.</desc>
+<rect width="1040" height="492" rx="14" fill="#091622"/>
+<defs><clipPath id="plot"><rect x="88" y="106" width="900" height="280"/></clipPath></defs>
+<g fill="#eaf3fa" font-family="DejaVu Sans, sans-serif" font-size="16">
+<text x="34.00" y="39" text-anchor="start" font-size="25" font-weight="bold" fill="#dfeaf1">How much does a minute matter?</text>
+<text x="34.00" y="71" text-anchor="start" font-size="16" font-weight="normal" fill="#a7bac9">Solar longitude error in degrees   /   fixed angle +90°</text>
+<text x="988.00" y="70" text-anchor="end" font-size="18" font-weight="bold" fill="#ffb274">00:21:20 – 00:25:16</text>
+<rect x="88" y="176" width="900" height="140" fill="#19404a"/>
+<rect x="727.75" y="106" width="118.10" height="280" fill="#ffae62" opacity=".18"/>
+<text x="72.00" y="392" text-anchor="end" font-size="16" font-weight="normal" fill="#dfeaf1">-1.0°</text>
+<path d="M88 386h900" stroke="#7993a1" opacity=".72"/>
+<text x="72.00" y="322.0" text-anchor="end" font-size="16" font-weight="normal" fill="#dfeaf1">-0.5°</text>
+<path d="M88 316.0h900" stroke="#7993a1" opacity=".72"/>
+<text x="72.00" y="252" text-anchor="end" font-size="16" font-weight="normal" fill="#dfeaf1">0°</text>
+<path d="M88 246h900" stroke="#7993a1" opacity=".72"/>
+<text x="72.00" y="182.0" text-anchor="end" font-size="16" font-weight="normal" fill="#dfeaf1">+0.5°</text>
+<path d="M88 176.0h900" stroke="#7993a1" opacity=".72"/>
+<text x="72.00" y="112" text-anchor="end" font-size="16" font-weight="normal" fill="#dfeaf1">+1.0°</text>
+<path d="M88 106h900" stroke="#7993a1" opacity=".72"/>
+<path d="M88.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="88.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:00</text>
+<path d="M238.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="238.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:05</text>
+<path d="M388.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="388.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:10</text>
+<path d="M538.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="538.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:15</text>
+<path d="M688.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="688.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:20</text>
+<path d="M838.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="838.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:25</text>
+<path d="M988.0 106v280" stroke="#7993a1" opacity=".35"/>
+<text x="988.00" y="411" text-anchor="middle" font-size="16" font-weight="normal" fill="#dfeaf1">00:30</text>
+<text x="538.00" y="440" text-anchor="middle" font-size="16" font-weight="normal" fill="#bdcfda">Candidate reference time on 18 December 1600</text>
+<path d="M88 229.379 L988 222.832" clip-path="url(#plot)" stroke="#6ad9ff" stroke-width="2.5"/>
+<path d="M66 468h34" stroke="#6ad9ff" stroke-width="3"/>
+<text x="110.00" y="474" text-anchor="start" font-size="16" font-weight="normal" fill="#6ad9ff">Lyncis 5 a</text>
+<path d="M88 279.888 L988 251.162" clip-path="url(#plot)" stroke="#cfadff" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path d="M240 468h34" stroke="#cfadff" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="284.00" y="474" text-anchor="start" font-size="16" font-weight="normal" fill="#cfadff">Oisi 2 a</text>
+<path d="M88 240.685 L988 229.999" clip-path="url(#plot)" stroke="#93edbc" stroke-width="2.5" stroke-dasharray="7 4"/>
+<path d="M392 468h34" stroke="#93edbc" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="436.00" y="474" text-anchor="start" font-size="16" font-weight="normal" fill="#93edbc">Oisi 3 a</text>
+<path d="M88 273.117 L988 259.343" clip-path="url(#plot)" stroke="#fff3c9" stroke-width="2.5"/>
+<path d="M552 468h34" stroke="#fff3c9" stroke-width="3"/>
+<text x="596.00" y="474" text-anchor="start" font-size="16" font-weight="normal" fill="#fff3c9">HIP 25880 2 e</text>
+<path d="M88 1074.361 L988 7.502" clip-path="url(#plot)" stroke="#ff9148" stroke-width="4"/>
+<path d="M796 468h34" stroke="#ff9148" stroke-width="3"/>
+<text x="840.00" y="474" text-anchor="start" font-size="16" font-weight="normal" fill="#ff9148">Chuntal 2</text>
+</g></svg>
